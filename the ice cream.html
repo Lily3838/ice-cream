@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍦 Ice Cream Quiz</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg,#8fd3f4,#fbc2eb);
+        margin:0;
+        padding:20px;
+    }
+
+    .container{
+        max-width:800px;
+        margin:auto;
+        background:white;
+        padding:30px;
+        border-radius:20px;
+        box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    h1{
+        text-align:center;
+        color:#ff4d6d;
+    }
+
+    .instructions{
+        text-align:center;
+        margin-bottom:25px;
+        color:#555;
+    }
+
+    .question{
+        margin-bottom:25px;
+        padding:15px;
+        background:#f7f9fc;
+        border-radius:12px;
+    }
+
+    .question p{
+        font-weight:bold;
+        color:#333;
+    }
+
+    label{
+        display:block;
+        margin:8px 0;
+        cursor:pointer;
+    }
+
+    button{
+        display:block;
+        margin:20px auto;
+        padding:12px 30px;
+        font-size:18px;
+        border:none;
+        border-radius:10px;
+        background:#ff4d6d;
+        color:white;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#e63956;
+    }
+
+    .feedback{
+        margin-top:10px;
+        font-weight:bold;
+    }
+
+    .correct{
+        color:green;
+    }
+
+    .incorrect{
+        color:red;
+    }
+
+    #result{
+        text-align:center;
+        font-size:24px;
+        font-weight:bold;
+        margin-top:20px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🍦 Ice Cream Quiz 🍦</h1>
+
+    <p class="instructions">
+        Read each question and choose the correct answer.
+    </p>
+
+    <!-- Question 1 -->
+    <div class="question">
+        <p>1. In which country was the first kind of ice cream invented over 2,000 years ago?</p>
+
+        <label><input type="radio" name="q1" value="A"> A. Italy</label>
+        <label><input type="radio" name="q1" value="B"> B. China</label>
+        <label><input type="radio" name="q1" value="C"> C. France</label>
+        <label><input type="radio" name="q1" value="D"> D. England</label>
+
+        <div id="f1" class="feedback"></div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question">
+        <p>2. Who was the famous explorer that brought an early ice cream recipe from China back to Italy?</p>
+
+        <label><input type="radio" name="q2" value="A"> A. Christopher Columbus</label>
+        <label><input type="radio" name="q2" value="B"> B. Ferdinand Magellan</label>
+        <label><input type="radio" name="q2" value="C"> C. Marco Polo</label>
+        <label><input type="radio" name="q2" value="D"> D. James Cook</label>
+
+        <div id="f2" class="feedback"></div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question">
+        <p>3. Which TWO unusual ice cream flavors mentioned in the video can be found in Japan?</p>
+
+        <label><input type="radio" name="q3" value="A"> A. Chocolate and Vanilla</label>
+        <label><input type="radio" name="q3" value="B"> B. Strawberry and Mango</label>
+        <label><input type="radio" name="q3" value="C"> C. Squid and Horse Meat</label>
+        <label><input type="radio" name="q3" value="D"> D. Cookies and Cream</label>
+
+        <div id="f3" class="feedback"></div>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question">
+        <p>4. Which country consumes more ice cream per person than any other country in the world?</p>
+
+        <label><input type="radio" name="q4" value="A"> A. United States</label>
+        <label><input type="radio" name="q4" value="B"> B. Canada</label>
+        <label><input type="radio" name="q4" value="C"> C. Australia</label>
+        <label><input type="radio" name="q4" value="D"> D. New Zealand</label>
+
+        <div id="f4" class="feedback"></div>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="question">
+        <p>5. Why is eating ice cream from a cone better for the environment than eating it from a cup?</p>
+
+        <label><input type="radio" name="q5" value="A"> A. Cones are cheaper to make.</label>
+        <label><input type="radio" name="q5" value="B"> B. Cones melt more slowly.</label>
+        <label><input type="radio" name="q5" value="C"> C. The cone can be eaten, creating less waste.</label>
+        <label><input type="radio" name="q5" value="D"> D. Cones are bigger than cups.</label>
+
+        <div id="f5" class="feedback"></div>
+    </div>
+
+    <button onclick="checkAnswers()">Submit Quiz</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function checkAnswers(){
+
+    const answers = {
+        q1: "B",
+        q2: "C",
+        q3: "C",
+        q4: "D",
+        q5: "C"
+    };
+
+    let score = 0;
+
+    for(let i = 1; i <= 5; i++){
+
+        let question = "q" + i;
+        let selected = document.querySelector(`input[name="${question}"]:checked`);
+        let feedback = document.getElementById("f" + i);
+
+        if(selected){
+
+            if(selected.value === answers[question]){
+                score++;
+                feedback.innerHTML = "✅ Correct!";
+                feedback.className = "feedback correct";
+            }else{
+                feedback.innerHTML = "❌ Incorrect.";
+                feedback.className = "feedback incorrect";
+            }
+
+        }else{
+            feedback.innerHTML = "⚠ Please select an answer.";
+            feedback.className = "feedback incorrect";
+        }
+    }
+
+    let message = `🍦 Your Score: ${score}/5`;
+
+    if(score === 5){
+        message += "<br>🏆 Excellent! You are an Ice Cream Expert!";
+    }else if(score >= 4){
+        message += "<br>⭐ Great Job!";
+    }else if(score >= 3){
+        message += "<br>👍 Good Work!";
+    }else{
+        message += "<br>📚 Keep Practicing!";
+    }
+
+    document.getElementById("result").innerHTML = message;
+}
+
+</script>
+
+</body>
+</html>
